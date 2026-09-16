@@ -11,6 +11,7 @@ import time
 import base64
 from datetime import datetime
 from io import BytesIO
+import zipfile
 
 import streamlit as st
 from PIL import Image
@@ -728,6 +729,16 @@ if batch_id:
                         else:
                             st.error(f"Failed: {cat}: {label}")
 
+            all_images = [(cat, label, img_bytes, save_name) for cat, label, img, img_bytes, save_name, inp_t, out_t in results if img]
+            if len(all_images) > 1:
+                zip_buf = BytesIO()
+                with zipfile.ZipFile(zip_buf, "w", zipfile.ZIP_DEFLATED) as zf:
+                    for _, _, ib, sn in all_images:
+                        zf.writestr(sn, ib)
+                st.download_button("Download All Images (.zip)", data=zip_buf.getvalue(),
+                                   file_name=f"variants_{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip",
+                                   mime="application/zip", use_container_width=True, key="batch_dl_all")
+
             if st.button("Start new batch", use_container_width=True, type="primary"):
                 st.session_state.batch_id = None
                 st.session_state.batch_status = None
@@ -816,6 +827,16 @@ if confirmed:
                     })
                 else:
                     st.error(f"Failed: {result.get('error', 'Unknown')}")
+
+    rt_images = [(category, label, img_bytes, save_name) for category, label, img, img_bytes, save_name, result in results if img]
+    if len(rt_images) > 1:
+        zip_buf = BytesIO()
+        with zipfile.ZipFile(zip_buf, "w", zipfile.ZIP_DEFLATED) as zf:
+            for _, _, ib, sn in rt_images:
+                zf.writestr(sn, ib)
+        st.download_button("Download All Images (.zip)", data=zip_buf.getvalue(),
+                           file_name=f"variants_{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip",
+                           mime="application/zip", use_container_width=True, key="rt_dl_all")
 
     st.session_state.confirmed_jobs = []
 
