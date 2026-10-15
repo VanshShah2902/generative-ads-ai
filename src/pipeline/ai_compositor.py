@@ -313,7 +313,7 @@ def _build_edit_prompt(analysis: dict, changes: dict) -> str:
 
     price_val = analysis.get("price", "")
     headline = analysis.get("headline", "")
-    brand_name = analysis.get("brand_name", "") or headline.split("'s")[0] + "'s" if "'s" in headline else ""
+    brand_name = analysis.get("brand_name", "") or (headline.split("'s")[0] + "'s" if "'s" in headline else "")
 
     parts.append("CRITICAL RULES (MUST FOLLOW — violations make the output unusable):")
     parts.append("")
