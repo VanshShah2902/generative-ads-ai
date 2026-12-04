@@ -54,7 +54,7 @@ def translate_texts(texts: dict, source_lang: str, target_lang: str) -> dict:
         f"Return ONLY a JSON object with the same keys and translated values. No explanation.\n\n"
         f"{items}"
     )
-    response = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+    response = client.models.generate_content(model="gemini-3.8-flash", contents=prompt)
     raw = response.text.strip()
     if raw.startswith("```"):
         raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
@@ -859,7 +859,7 @@ if last_results:
                 existing_rules = load_learned_fixes()
                 existing_str = "\n".join(f"- {r}" for r in existing_rules) if existing_rules else "None yet."
                 refine_resp = refine_client.models.generate_content(
-                    model="gemini-2.5-flash",
+                    model="gemini-3.8-flash",
                     contents=(
                         f"A user reported this issue with an AI-generated ad variant:\n\n"
                         f"\"{fix_desc}\"\n\n"

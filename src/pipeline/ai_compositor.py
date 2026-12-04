@@ -411,7 +411,7 @@ Be strict — flag anything that looks wrong."""
 
     try:
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.8-flash",
             contents=[
                 "ORIGINAL AD (Image 1):", ref_part,
                 "EDITED AD (Image 2):", out_part,

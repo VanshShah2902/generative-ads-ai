@@ -52,7 +52,7 @@ def analyze_reference(image_path: str, api_key: str = None) -> dict:
     mime_type = mime_map.get(ext, "image/jpeg")
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.8-flash",
         contents=[
             ANALYSIS_PROMPT,
             genai.types.Part.from_bytes(data=image_bytes, mime_type=mime_type),
